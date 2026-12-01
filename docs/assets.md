@@ -17,7 +17,8 @@ assets/
 │       ├── physical-intelligence.png
 │       ├── tsinghua.svg
 │       ├── harvard.svg
-│       └── westlake.png
+│       ├── westlake.png
+│       └── hkust-gz.svg
 └── media/
     ├── task_gallery/
     │   ├── sonic/                                   # Tasks — SONIC rollout per task (7)
@@ -57,7 +58,7 @@ assets/
         └── ppbox_sonic_timeout.mp4
 ```
 
-Total: 30 MP4 clips, 1 figure SVG, 7 institution marks.
+Total: 30 MP4 clips, 1 figure SVG, 8 institution marks.
 
 ## Video conventions
 

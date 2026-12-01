@@ -13,7 +13,7 @@ import { cls, esc } from "../dom.js";
 // 3 seeds x 20 trials). Task values are [mean, standard deviation]; hoiAvg /
 // hsiAvg are the paper's printed suite averages — optional, and recomputed from
 // the task values when omitted. Overall is always computed here.
-export const LB_UPDATED = "2026-11-01";
+export const LB_UPDATED = "2026-12-01";
 
 // One object per policy family. `logo` is the cited paper's first author's institution.
 // HuGe ships three architectures; they share a paper, a repository and an institution.
@@ -77,6 +77,14 @@ export const LB_MODELS = {
   hugeOft: { name: "HuGe-OFT", ...HUGE },
   hugeGr00t: { name: "HuGe-GR00T", ...HUGE },
   hugePi: { name: "HuGe-Pi", ...HUGE },
+  kimodo: {
+    name: "Kimodo-Policy",
+    cite: "Kimodo-Policy: Learning Kinematic Action Models for Humanoid Loco-Manipulation",
+    logo: "./assets/images/orgs/hkust-gz.svg",
+    logoTitle: "HKUST(GZ) (first author)",
+    paper: "https://arxiv.org/abs/2611.11554",
+    repo: "https://github.com/kimodo-policy/kimodo-policy",
+  },
 };
 
 const LB_ENTRIES = [
@@ -179,6 +187,15 @@ const LB_ENTRIES = [
     tasks: {
       football: [48.33], doubledesk: [0.0], ppbox: [53.33],
       opendoor: [75.0], sitsofa: [55.0], boxing: [73.33], visnavi: [73.33],
+    },
+  },
+  // One policy trained jointly on the seven tasks, with the paper's policy-pretraining stage
+  // (its "Ours*" row in Table 2).
+  {
+    model: "kimodo", gmt: "SONIC", afr: 4.3,
+    tasks: {
+      football: [40.0, 4.1], doubledesk: [38.3, 2.4], ppbox: [90.0, 4.1],
+      opendoor: [95.0, 4.1], sitsofa: [96.7, 4.7], boxing: [68.3, 10.3], visnavi: [76.7, 8.5],
     },
   },
 ];

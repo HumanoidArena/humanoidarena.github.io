@@ -49,17 +49,19 @@ export function mountPanels(container) {
       </div>`).join("");
 }
 
-// One bar per entry on a fixed 0-100 SR scale, so the views stay comparable. Each bar is a
-// button that jumps to its table row; `--lb-w` is the width and `--lb-i` the reveal stagger,
-// so the bars grow in sequence when the chart first comes into view.
+// One bar per entry on a fixed 0-100 SR scale. Each bar is a button that jumps to its table
+// row; `--lb-w` is the width and `--lb-i` the reveal stagger.
+// `aria-label` must match the visible text word for word (axe's label-content-name-mismatch):
+// no parentheses, and literal spaces around the tracker chip, since text nodes concatenate
+// without separators.
 function chartRow(view, row, index) {
   const meta = LB_MODELS[row.entry.model];
   const score = view.metric(row);
   return `<button class="${cls("lb-chart-row", gmtClasses(row.entry.gmt).bar)}" type="button" ` +
     `data-target="${rowId(view.key, row.entry)}" style="--lb-w:${score.toFixed(2)}%;--lb-i:${index}" ` +
-    `aria-label="${esc(meta.name)} (${esc(row.entry.gmt)}), ${score.toFixed(2)} percent. Jump to the table row.">` +
-    `<span class="lb-chart-label">${logoImg(meta, "lb-logo--chart")}${esc(meta.name)}` +
-    `<span class="lb-chart-gmt">${esc(row.entry.gmt)}</span></span>` +
+    `aria-label="${esc(meta.name)} ${esc(row.entry.gmt)}, ${score.toFixed(2)} percent. Jump to the table row.">` +
+    `<span class="lb-chart-label">${logoImg(meta, "lb-logo--chart")}${esc(meta.name)} ` +
+    `<span class="lb-chart-gmt">${esc(row.entry.gmt)} </span></span>` +
     `<span class="lb-chart-track"><span class="lb-chart-fill"></span></span>` +
     `<span class="lb-chart-value">${score.toFixed(2)}</span>` +
     `</button>`;

@@ -154,9 +154,8 @@ const LB_ENTRIES = [
       opendoor: [98.3, 2.4], sitsofa: [95.0, 4.1], boxing: [81.7, 2.4], visnavi: [76.7, 4.7],
     },
   },
-  // RAX is a coding agent that synthesises a program, so it reports one result per task at that
-  // task's largest exploration budget and no spread, fall rate or suite averages. Its score is
-  // the paper's printed 89.8% mean over the seven task values.
+  // RAX is a coding agent that reports one result per task at each task's largest exploration
+  // budget, with no spread, fall rate or suite averages.
   {
     model: "rax", gmt: "SONIC",
     tasks: {
@@ -164,8 +163,8 @@ const LB_ENTRIES = [
       opendoor: [100.0], sitsofa: [96.7], boxing: [100.0], visnavi: [93.3],
     },
   },
-  // HuGe reports one self-evaluated result per task at 60 episodes and no spread or fall rate.
-  // All three variants share the SONIC controller; the values are their full-finetune results.
+  // HuGe reports one self-evaluated result per task with no spread or fall rate; the variants
+  // share the SONIC controller.
   {
     model: "hugeGr00t", gmt: "SONIC",
     tasks: {
@@ -180,8 +179,8 @@ const LB_ENTRIES = [
       opendoor: [88.33], sitsofa: [83.33], boxing: [68.33], visnavi: [63.33],
     },
   },
-  // Its printed HSI average (69.17) rounds up from a value the task cells round down, so the
-  // stored average is what keeps the table identical to Table 4.
+  // The printed HSI average (69.17) rounds differently from the task cells, so it is stored
+  // explicitly.
   {
     model: "hugeOft", gmt: "SONIC", hoiAvg: 33.89, hsiAvg: 69.17,
     tasks: {
@@ -189,8 +188,7 @@ const LB_ENTRIES = [
       opendoor: [75.0], sitsofa: [55.0], boxing: [73.33], visnavi: [73.33],
     },
   },
-  // One policy trained jointly on the seven tasks, with the paper's policy-pretraining stage
-  // (its "Ours*" row in Table 2).
+  // One policy trained jointly on the seven tasks (the paper's Ours* row, Table 2).
   {
     model: "kimodo", gmt: "SONIC", afr: 4.3,
     tasks: {

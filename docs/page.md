@@ -117,12 +117,12 @@ unknown `data-render` value warns to the console instead of failing silently.
 
 ## Published resources (`#resources`)
 
-Six resource cards from `RESOURCES`: Paper (arXiv), Code (GitHub), Dataset and Models
-(HuggingFace + ModelScope), Assets (Google Drive), Raw Data (HuggingFace + ModelScope) — then
-the BibTeX panel (`wang2026humanoidarena`, lines from `BIBTEX_LINES`) and the contact card with
-the two WeChat accounts. Buttons use `.btn-pill`, with `.btn-pill--ghost` for the secondary
-mirror of a pair. The BibTeX panel and the contact card both carry `.resource-card-wide` to span
-the grid.
+Six resource cards from `RESOURCES`, in display order: Paper (arXiv), Code (GitHub), Dataset
+(HuggingFace + ModelScope), Raw Data (HuggingFace + ModelScope), Assets (Google Drive), Models
+(HuggingFace + ModelScope) — then the BibTeX panel (`wang2026humanoidarena`, lines from
+`BIBTEX_LINES`) and the contact card with the two WeChat accounts. Buttons use `.btn-pill`, with
+`.btn-pill--ghost` for the secondary mirror of a pair. The BibTeX panel and the contact card both
+carry `.resource-card-wide` to span the grid.
 
 ## Shared patterns
 

@@ -261,11 +261,11 @@ const RESOURCES = [
     ],
   },
   {
-    title: "Models",
-    desc: "Released policy checkpoints for HumanoidArena evaluation.",
+    title: "Raw Data",
+    desc: "Complete raw demonstration data for all tasks.",
     links: [
-      { label: "HuggingFace", href: "https://huggingface.co/WilliamWang16/HumanoidArena_models" },
-      { label: "ModelScope", href: "https://www.modelscope.cn/models/Twang2026/HumanoidArena_models", ghost: true },
+      { label: "HuggingFace", href: "https://huggingface.co/datasets/WilliamWang16/HumanoidArena_raw_v3_2" },
+      { label: "ModelScope", href: "https://modelscope.cn/datasets/Twang2026/HumanoidArena_raw_v3_2", ghost: true },
     ],
   },
   {
@@ -274,11 +274,11 @@ const RESOURCES = [
     links: [{ label: "Google Drive", href: "https://drive.google.com/file/d/1TCa_aVRmFrZs_l4wlxkqanNebvDtChNk/view?usp=sharing" }],
   },
   {
-    title: "Raw Data",
-    desc: "Complete raw demonstration data for all tasks.",
+    title: "Models",
+    desc: "Released policy checkpoints for HumanoidArena evaluation.",
     links: [
-      { label: "HuggingFace", href: "https://huggingface.co/datasets/WilliamWang16/HumanoidArena_raw_v3_2" },
-      { label: "ModelScope", href: "https://modelscope.cn/datasets/Twang2026/HumanoidArena_raw_v3_2", ghost: true },
+      { label: "HuggingFace", href: "https://huggingface.co/WilliamWang16/HumanoidArena_models" },
+      { label: "ModelScope", href: "https://www.modelscope.cn/models/Twang2026/HumanoidArena_models", ghost: true },
     ],
   },
   { kind: "bibtex", title: "BibTeX" },

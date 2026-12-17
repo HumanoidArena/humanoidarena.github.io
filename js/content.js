@@ -271,7 +271,7 @@ const RESOURCES = [
   {
     title: "Assets",
     desc: "Simulation assets required by the Isaac Lab environments.",
-    links: [{ label: "Google Drive", href: "https://drive.google.com/file/d/1TCa_aVRmFrZs_l4wlxkqanNebvDtChNk/view?usp=sharing" }],
+    links: [{ label: "Google Drive", href: "https://drive.google.com/file/d/1m90ghj2jfEr1EaqxIQyhU6k9tyQt-dGQ" }],
   },
   {
     title: "Models",

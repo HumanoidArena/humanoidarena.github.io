@@ -5,6 +5,10 @@
 exclude = [
   "^https://fonts\\.(googleapis|gstatic)\\.com/?$",
   "^http://localhost",
+  # The company site answers automated clients with 429 regardless of retries, user
+  # agent or request headers; the link is valid in a browser. The logo file is
+  # committed locally, so the source link is documentation, not a fetched asset.
+  "^https://(www\\.)?physicalintelligence\\.company/?$",
 ]
 
 # A single failure is usually a blip, not a dead link.

@@ -257,7 +257,7 @@ const RESOURCES = [
     desc: "LeRobot-compatible egocentric demonstration dataset.",
     links: [
       { label: "HuggingFace", href: "https://huggingface.co/datasets/WilliamWang16/HumanoidArena_dataset_v3_2" },
-      { label: "ModelScope", href: "https://www.modelscope.cn/datasets/Twang2026/HumanoidArena_dataset_v3_2", ghost: true },
+      { label: "ModelScope", href: "https://modelscope.cn/datasets/Twang2026/HumanoidArena_dataset_v3_2", ghost: true },
     ],
   },
   {
@@ -278,8 +278,7 @@ const RESOURCES = [
     desc: "Complete raw demonstration data for all tasks.",
     links: [
       { label: "HuggingFace", href: "https://huggingface.co/datasets/WilliamWang16/HumanoidArena_raw_v3_2" },
-      { label: "ModelScope", href: "https://www.modelscope.cn/datasets/Twang2026/HumanoidArena_raw_v3_2", ghost: true },
-      { label: "P&PBox", href: "https://www.modelscope.cn/datasets/Twang2026/test_raw_HOI_pp_box", ghost: true },
+      { label: "ModelScope", href: "https://modelscope.cn/datasets/Twang2026/HumanoidArena_raw_v3_2", ghost: true },
     ],
   },
   { kind: "bibtex", title: "BibTeX" },

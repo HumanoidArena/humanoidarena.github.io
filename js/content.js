@@ -256,8 +256,8 @@ const RESOURCES = [
     title: "Dataset",
     desc: "LeRobot-compatible egocentric demonstration dataset.",
     links: [
-      { label: "HuggingFace", href: "https://huggingface.co/datasets/WilliamWang16/HumanoidArena_dataset_v3_1" },
-      { label: "ModelScope", href: "https://www.modelscope.cn/datasets/Twang2026/HumanoidArenaV3.1", ghost: true },
+      { label: "HuggingFace", href: "https://huggingface.co/datasets/WilliamWang16/HumanoidArena_dataset_v3_2" },
+      { label: "ModelScope", href: "https://www.modelscope.cn/datasets/Twang2026/HumanoidArena_dataset_v3_2", ghost: true },
     ],
   },
   {
@@ -277,7 +277,8 @@ const RESOURCES = [
     title: "Raw Data",
     desc: "Complete raw demonstration data for all tasks.",
     links: [
-      { label: "Complete", href: "https://www.modelscope.cn/datasets/Twang2026/HumanoidArena_raw" },
+      { label: "HuggingFace", href: "https://huggingface.co/datasets/WilliamWang16/HumanoidArena_raw_v3_2" },
+      { label: "ModelScope", href: "https://www.modelscope.cn/datasets/Twang2026/HumanoidArena_raw_v3_2", ghost: true },
       { label: "P&PBox", href: "https://www.modelscope.cn/datasets/Twang2026/test_raw_HOI_pp_box", ghost: true },
     ],
   },

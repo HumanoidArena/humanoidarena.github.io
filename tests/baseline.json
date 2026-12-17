@@ -81,9 +81,10 @@
     "https://github.com/real-stanford/diffusion_policy",
     "https://github.com/tonyzhaozh/aloha",
     "https://huggingface.co/WilliamWang16/HumanoidArena_models",
-    "https://huggingface.co/datasets/WilliamWang16/HumanoidArena_dataset_v3_1",
-    "https://www.modelscope.cn/datasets/Twang2026/HumanoidArenaV3.1",
-    "https://www.modelscope.cn/datasets/Twang2026/HumanoidArena_raw",
+    "https://huggingface.co/datasets/WilliamWang16/HumanoidArena_raw_v3_2",
+    "https://huggingface.co/datasets/WilliamWang16/HumanoidArena_dataset_v3_2",
+    "https://www.modelscope.cn/datasets/Twang2026/HumanoidArena_dataset_v3_2",
+    "https://www.modelscope.cn/datasets/Twang2026/HumanoidArena_raw_v3_2",
     "https://www.modelscope.cn/datasets/Twang2026/test_raw_HOI_pp_box",
     "https://www.modelscope.cn/models/Twang2026/HumanoidArena_models"
   ],

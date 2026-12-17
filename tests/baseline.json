@@ -83,9 +83,8 @@
     "https://huggingface.co/WilliamWang16/HumanoidArena_models",
     "https://huggingface.co/datasets/WilliamWang16/HumanoidArena_raw_v3_2",
     "https://huggingface.co/datasets/WilliamWang16/HumanoidArena_dataset_v3_2",
-    "https://www.modelscope.cn/datasets/Twang2026/HumanoidArena_dataset_v3_2",
-    "https://www.modelscope.cn/datasets/Twang2026/HumanoidArena_raw_v3_2",
-    "https://www.modelscope.cn/datasets/Twang2026/test_raw_HOI_pp_box",
+    "https://modelscope.cn/datasets/Twang2026/HumanoidArena_dataset_v3_2",
+    "https://modelscope.cn/datasets/Twang2026/HumanoidArena_raw_v3_2",
     "https://www.modelscope.cn/models/Twang2026/HumanoidArena_models"
   ],
   "segments": [

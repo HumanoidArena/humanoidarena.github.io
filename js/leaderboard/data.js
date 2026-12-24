@@ -15,15 +15,15 @@ import { cls, esc } from "../dom.js";
 // the task values when omitted. Overall is always computed here.
 export const LB_UPDATED = "2026-12-24";
 
-// What "training" means on the leaderboard: how many of the benchmark's seven tasks one
-// evaluated policy was trained on. It says nothing about earlier pre-training.
-//   single — a separate policy per task (the row averages seven policies)
-//   multi  — one policy trained jointly on all seven tasks
-//   agent  — a per-task coding agent compiles a program; no policy is trained
+// What "training" means on the leaderboard: how the evaluated policy covers the benchmark's
+// seven tasks. Pre-training is a separate axis.
+//   single — one policy per task (the row averages seven policies)
+//   multi  — one policy trained on all seven tasks
+//   agent  — a per-task coding agent compiles a program
 export const TRAINING_MODES = {
-  single: { label: "Single-task", detail: "A separate policy per task; the row averages seven policies." },
-  multi: { label: "Multi-task", detail: "One policy trained jointly on all seven tasks." },
-  agent: { label: "Agent", detail: "A coding agent explores each task and compiles a program; no policy is trained." },
+  single: { label: "Single-task", detail: "One policy per task; the row averages the seven." },
+  multi: { label: "Multi-task", detail: "One policy trained on all seven tasks." },
+  agent: { label: "Agent", detail: "A coding agent explores each task and compiles a program." },
 };
 
 // One object per policy family. `logo` is the cited paper's first author's institution.
@@ -177,7 +177,7 @@ const LB_ENTRIES = [
     },
   },
   // HuGe reports one self-evaluated result per task with no spread or fall rate; each variant
-  // is one policy trained jointly on all seven tasks, and the variants share the SONIC
+  // is one policy trained on all seven tasks, and the variants share the SONIC
   // controller.
   {
     model: "hugeGr00t", gmt: "SONIC", training: "multi",
@@ -202,7 +202,7 @@ const LB_ENTRIES = [
       opendoor: [75.0], sitsofa: [55.0], boxing: [73.33], visnavi: [73.33],
     },
   },
-  // One policy trained jointly on the seven tasks (the paper's Ours* row, Table 2).
+  // One policy trained on the seven tasks (the paper's Ours* row, Table 2).
   {
     model: "kimodo", gmt: "SONIC", training: "multi", afr: 4.3,
     tasks: {

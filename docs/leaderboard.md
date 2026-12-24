@@ -3,8 +3,8 @@
 The leaderboard ranks policy–tracker pairs on the benchmark's in-GMT evaluation: success rate over
 60 episodes (3 seeds × 20 trials), trained and evaluated with the same tracker. Entries come from
 the benchmark's own paper and from papers that evaluate on it; each one names its source through
-its model's `paper` link. Each entry also carries its training scope — a separate policy per task,
-one policy trained jointly on all seven tasks, or a per-task coding agent — so the ranking can be
+its model's `paper` link. Each entry also carries its training scope — one policy per task,
+one policy trained on all seven tasks, or a per-task coding agent — so the ranking can be
 read within one protocol. Adding an entry is a data edit — no markup, no build.
 
 Four modules, by what each is for:
@@ -78,21 +78,19 @@ name of each key, so a column and its cells come from one place.
 
 ## Training protocol
 
-`training` is a property of the entry, not of the model family: one paper can report both
-single-task and multi-task results, and Kimodo-Policy does (the leaderboard carries its joint
-seven-task row). The value describes the seven benchmark tasks only — how many of them the
-evaluated policy was trained on — not the pre-training corpus every one of these models also
-has.
+`training` belongs to the entry: a paper can report both single-task and multi-task results,
+and Kimodo-Policy does (the leaderboard carries its joint seven-task row). The value gives the
+benchmark-stage training scope: how the evaluated policy covers the seven tasks.
 
 | Value | Tag | Meaning | Where it applies |
 | --- | --- | --- | --- |
-| `single` | Single-task | a separate policy is trained for each task; the row averages the seven | benchmark baselines ACT, DP, FM, π0.5 (Appendix E's task-specific policies) and WB-WAM (its official repo post-trains seven HumanoidArena checkpoints) |
-| `multi` | Multi-task | one policy is trained jointly on all seven tasks | HuGe (each variant is one multitask policy) and Kimodo-Policy (the Ours* row, Table 2) |
-| `agent` | Agent | a per-task coding agent explores and compiles a program; no policy is trained | RAX |
+| `single` | Single-task | one policy per task; the row averages the seven | benchmark baselines ACT, DP, FM, π0.5 (Appendix E's task-specific policies) and WB-WAM (its official repo post-trains seven HumanoidArena checkpoints) |
+| `multi` | Multi-task | one policy trained on all seven tasks | HuGe (each variant is one multitask policy) and Kimodo-Policy (the Ours* row, Table 2) |
+| `agent` | Agent | a coding agent explores each task and compiles a program | RAX |
 
-The evidence lives with the papers, not on this page: the benchmark paper's Appendix E and its
-merge-all comparison, the HuGe and Kimodo-Policy benchmark sections, and the WB-WAM training
-guide all state which scope produced the reported row.
+The benchmark paper's Appendix E and its merge-all comparison, the HuGe and Kimodo-Policy
+benchmark sections, and the WB-WAM training guide state which scope produced each reported
+row.
 
 ## Display rules
 
@@ -104,7 +102,7 @@ guide all state which scope produced the reported row.
 | Medals | Ranks 1–3 show 🥇🥈🥉 |
 | Precision | Task cells one decimal with `±` standard deviation; suite averages, All and AFR two decimals |
 | Bar length | The view's own metric on a fixed 0–100 SR scale, with a 50 % tick, coloured by GMT |
-| Training tag | The `training` value in title case, as a quiet outline chip in every table row and chart label. `Agent` is dashed: it names a program, not a trained policy |
+| Training tag | The `training` value in title case, as a quiet outline chip in every table row and chart label. `Agent` is dashed: its artifact is a compiled program |
 | Not reported | A number the source paper does not report renders as a dash. The page never fills a gap with a guess |
 
 Storing `hoiAvg` / `hsiAvg` is what keeps a displayed average identical to the paper's printed one;

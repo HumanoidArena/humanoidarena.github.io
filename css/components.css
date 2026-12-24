@@ -825,7 +825,7 @@ a:focus-visible {
 }
 
 /* What a policy was trained on: a quiet outline tag, because the filled chips above are
-   the tracker's colour. The dashed Agent tag reads as a program, not a trained policy. */
+   the tracker's colour. The dashed Agent tag marks a compiled program. */
 .lb-training {
   display: inline-block;
   padding: 2px 9px;

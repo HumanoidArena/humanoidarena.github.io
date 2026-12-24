@@ -493,15 +493,21 @@ a:focus-visible {
   line-height: 1.6;
 }
 
-/* The two segmented controls: the view switcher on the left, the GMT filter on the
-   right. They wrap onto two rows when there is not enough width. */
+/* The view switcher leads; the filters travel together as one unit, so a narrow row
+   breaks between the view tabs and both filters rather than between the two filters. */
 .lb-controls {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px 18px;
+  gap: 12px 22px;
   margin-bottom: 16px;
+}
+
+.lb-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
 }
 
 .lb-seg-group {
@@ -519,9 +525,9 @@ a:focus-visible {
   text-transform: uppercase;
 }
 
-/* The track both controls share. The thumb inside is the only thing that differs, so
-   the two read as one control family; the selected item is marked by its ARIA state,
-   not by a separate class. */
+/* The track all three controls share. The thumb inside is the only thing that differs, so
+   they read as one control family; the selected item is marked by its ARIA state, not by
+   a separate class. */
 .lb-seg {
   position: relative;
   display: flex;
@@ -620,6 +626,18 @@ a:focus-visible {
   clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
+}
+
+/* Instead of an empty chart and table: a combination of filters with no entries says so. */
+.lb-empty {
+  margin: 0;
+  padding: 32px 24px;
+  border: 1px dashed rgba(31, 41, 55, 0.22);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.4);
+  color: var(--muted);
+  font-size: 0.84rem;
+  text-align: center;
 }
 
 .lb-panel[hidden] {
@@ -806,6 +824,28 @@ a:focus-visible {
   color: var(--warm);
 }
 
+/* What a policy was trained on: a quiet outline tag, because the filled chips above are
+   the tracker's colour. The dashed Agent tag reads as a program, not a trained policy. */
+.lb-training {
+  display: inline-block;
+  padding: 2px 9px;
+  border: 1px solid rgba(31, 41, 55, 0.2);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--ink);
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.lb-training--agent {
+  border-style: dashed;
+  background: transparent;
+  color: var(--muted);
+}
+
 .lb-value {
   font-weight: 600;
 }
@@ -849,7 +889,7 @@ a:focus-visible {
 /* A lighter surface than the table card below it: material weight encodes
    hierarchy, and the table stays the primary reading surface. */
 .lb-chart-card {
-  --lb-chart-cols: minmax(112px, 190px) 1fr auto;
+  --lb-chart-cols: minmax(112px, 240px) 1fr auto;
   --lb-chart-pad-x: 10px;
   /* 16px card inset + 10px row inset = the table's 26px outer cell padding, so the
      chart and the table below it share one left edge */
@@ -963,6 +1003,16 @@ a:focus-visible {
   font-size: 0.66rem;
   font-weight: 800;
   letter-spacing: 0.06em;
+}
+
+/* The same training tag, downsized to sit inside the chart's label column. */
+.lb-training--chart {
+  padding: 0 5px;
+  border-color: rgba(31, 41, 55, 0.16);
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.58rem;
+  line-height: 1.6;
 }
 
 .lb-chart-track {

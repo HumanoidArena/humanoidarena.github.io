@@ -1,6 +1,6 @@
 /**
- * The leaderboard's content: the numbers, what a view is, the filter options, and how a value
- * becomes a cell. Nothing here touches the document.
+ * The leaderboard's content: the numbers, what a view is, the filter groups, the training
+ * labels, and how a value becomes a cell. Nothing here touches the document.
  *
  * `VIEWS` carries each view's columns, metric and cell builders, so the tabs, the panel markup
  * and the rows cannot disagree about what a column is. See `docs/leaderboard.md`.
@@ -13,7 +13,18 @@ import { cls, esc } from "../dom.js";
 // 3 seeds x 20 trials). Task values are [mean, standard deviation]; hoiAvg /
 // hsiAvg are the paper's printed suite averages — optional, and recomputed from
 // the task values when omitted. Overall is always computed here.
-export const LB_UPDATED = "2026-12-01";
+export const LB_UPDATED = "2026-12-24";
+
+// What "training" means on the leaderboard: how many of the benchmark's seven tasks one
+// evaluated policy was trained on. It says nothing about earlier pre-training.
+//   single — a separate policy per task (the row averages seven policies)
+//   multi  — one policy trained jointly on all seven tasks
+//   agent  — a per-task coding agent compiles a program; no policy is trained
+export const TRAINING_MODES = {
+  single: { label: "Single-task", detail: "A separate policy per task; the row averages seven policies." },
+  multi: { label: "Multi-task", detail: "One policy trained jointly on all seven tasks." },
+  agent: { label: "Agent", detail: "A coding agent explores each task and compiles a program; no policy is trained." },
+};
 
 // One object per policy family. `logo` is the cited paper's first author's institution.
 // HuGe ships three architectures; they share a paper, a repository and an institution.
@@ -88,57 +99,58 @@ export const LB_MODELS = {
 };
 
 const LB_ENTRIES = [
+  // The benchmark's own baselines: one policy per task, per GMT.
   {
-    model: "act", gmt: "TWIST2", afr: 6.43, hoiAvg: 28.33, hsiAvg: 47.08,
+    model: "act", gmt: "TWIST2", training: "single", afr: 6.43, hoiAvg: 28.33, hsiAvg: 47.08,
     tasks: {
       football: [26.7, 6.2], doubledesk: [15.0, 8.2], ppbox: [43.3, 8.5],
       opendoor: [50.0, 4.1], sitsofa: [66.7, 10.3], boxing: [58.3, 10.3], visnavi: [13.3, 4.7],
     },
   },
   {
-    model: "dp", gmt: "TWIST2", afr: 10.48, hoiAvg: 35.56, hsiAvg: 55.83,
+    model: "dp", gmt: "TWIST2", training: "single", afr: 10.48, hoiAvg: 35.56, hsiAvg: 55.83,
     tasks: {
       football: [46.7, 6.2], doubledesk: [10.0, 4.1], ppbox: [50.0, 0.0],
       opendoor: [68.3, 6.2], sitsofa: [73.3, 6.2], boxing: [51.7, 11.8], visnavi: [30.0, 4.1],
     },
   },
   {
-    model: "fm", gmt: "TWIST2", afr: 7.38, hoiAvg: 36.11, hsiAvg: 58.75,
+    model: "fm", gmt: "TWIST2", training: "single", afr: 7.38, hoiAvg: 36.11, hsiAvg: 58.75,
     tasks: {
       football: [53.3, 8.5], doubledesk: [16.7, 8.5], ppbox: [38.3, 8.5],
       opendoor: [76.7, 2.4], sitsofa: [68.3, 6.2], boxing: [63.3, 9.4], visnavi: [26.7, 20.9],
     },
   },
   {
-    model: "pi05", gmt: "TWIST2", afr: 3.33, hoiAvg: 25.0, hsiAvg: 38.33,
+    model: "pi05", gmt: "TWIST2", training: "single", afr: 3.33, hoiAvg: 25.0, hsiAvg: 38.33,
     tasks: {
       football: [26.7, 4.7], doubledesk: [1.7, 2.4], ppbox: [46.7, 8.5],
       opendoor: [28.3, 9.4], sitsofa: [60.0, 4.1], boxing: [51.7, 8.5], visnavi: [13.3, 8.5],
     },
   },
   {
-    model: "act", gmt: "SONIC", afr: 8.57, hoiAvg: 30.56, hsiAvg: 60.42,
+    model: "act", gmt: "SONIC", training: "single", afr: 8.57, hoiAvg: 30.56, hsiAvg: 60.42,
     tasks: {
       football: [16.7, 6.2], doubledesk: [18.3, 4.7], ppbox: [56.7, 6.2],
       opendoor: [78.3, 9.4], sitsofa: [73.3, 8.5], boxing: [56.7, 6.2], visnavi: [33.3, 2.4],
     },
   },
   {
-    model: "dp", gmt: "SONIC", afr: 8.33, hoiAvg: 52.22, hsiAvg: 65.83,
+    model: "dp", gmt: "SONIC", training: "single", afr: 8.33, hoiAvg: 52.22, hsiAvg: 65.83,
     tasks: {
       football: [45.0, 10.8], doubledesk: [36.7, 4.7], ppbox: [75.0, 4.1],
       opendoor: [85.0, 10.8], sitsofa: [78.3, 14.3], boxing: [76.7, 2.4], visnavi: [23.3, 6.2],
     },
   },
   {
-    model: "fm", gmt: "SONIC", afr: 5.71, hoiAvg: 41.67, hsiAvg: 48.33,
+    model: "fm", gmt: "SONIC", training: "single", afr: 5.71, hoiAvg: 41.67, hsiAvg: 48.33,
     tasks: {
       football: [13.3, 2.4], doubledesk: [38.3, 4.7], ppbox: [73.3, 6.2],
       opendoor: [70.0, 4.1], sitsofa: [15.0, 7.1], boxing: [70.0, 8.2], visnavi: [38.3, 14.3],
     },
   },
   {
-    model: "pi05", gmt: "SONIC", afr: 5.24, hoiAvg: 41.67, hsiAvg: 58.33,
+    model: "pi05", gmt: "SONIC", training: "single", afr: 5.24, hoiAvg: 41.67, hsiAvg: 58.33,
     tasks: {
       football: [10.0, 4.1], doubledesk: [43.3, 6.2], ppbox: [71.7, 11.8],
       opendoor: [66.7, 6.2], sitsofa: [73.3, 2.4], boxing: [70.0, 0.0], visnavi: [23.3, 6.2],
@@ -146,9 +158,10 @@ const LB_ENTRIES = [
   },
   // WB-WAM (arXiv:2609.34199) evaluates on the benchmark under the same in-GMT protocol, with
   // SONIC for both demonstration collection and execution. Its paper reports no fall rate and
-  // prints no suite averages, so both come from the task cells.
+  // prints no suite averages, so both come from the task cells. Its seven HumanoidArena
+  // checkpoints are post-trained separately, one per task (official repository).
   {
-    model: "wbwam", gmt: "SONIC",
+    model: "wbwam", gmt: "SONIC", training: "single",
     tasks: {
       football: [70.0, 8.2], doubledesk: [65.0, 4.1], ppbox: [86.7, 2.4],
       opendoor: [98.3, 2.4], sitsofa: [95.0, 4.1], boxing: [81.7, 2.4], visnavi: [76.7, 4.7],
@@ -157,23 +170,24 @@ const LB_ENTRIES = [
   // RAX is a coding agent that reports one result per task at each task's largest exploration
   // budget, with no spread, fall rate or suite averages.
   {
-    model: "rax", gmt: "SONIC",
+    model: "rax", gmt: "SONIC", training: "agent",
     tasks: {
       football: [98.3], doubledesk: [56.7], ppbox: [83.3],
       opendoor: [100.0], sitsofa: [96.7], boxing: [100.0], visnavi: [93.3],
     },
   },
-  // HuGe reports one self-evaluated result per task with no spread or fall rate; the variants
-  // share the SONIC controller.
+  // HuGe reports one self-evaluated result per task with no spread or fall rate; each variant
+  // is one policy trained jointly on all seven tasks, and the variants share the SONIC
+  // controller.
   {
-    model: "hugeGr00t", gmt: "SONIC",
+    model: "hugeGr00t", gmt: "SONIC", training: "multi",
     tasks: {
       football: [71.67], doubledesk: [15.0], ppbox: [81.67],
       opendoor: [95.0], sitsofa: [78.33], boxing: [68.33], visnavi: [56.67],
     },
   },
   {
-    model: "hugePi", gmt: "SONIC",
+    model: "hugePi", gmt: "SONIC", training: "multi",
     tasks: {
       football: [63.33], doubledesk: [11.67], ppbox: [76.67],
       opendoor: [88.33], sitsofa: [83.33], boxing: [68.33], visnavi: [63.33],
@@ -182,7 +196,7 @@ const LB_ENTRIES = [
   // The printed HSI average (69.17) rounds differently from the task cells, so it is stored
   // explicitly.
   {
-    model: "hugeOft", gmt: "SONIC", hoiAvg: 33.89, hsiAvg: 69.17,
+    model: "hugeOft", gmt: "SONIC", training: "multi", hoiAvg: 33.89, hsiAvg: 69.17,
     tasks: {
       football: [48.33], doubledesk: [0.0], ppbox: [53.33],
       opendoor: [75.0], sitsofa: [55.0], boxing: [73.33], visnavi: [73.33],
@@ -190,7 +204,7 @@ const LB_ENTRIES = [
   },
   // One policy trained jointly on the seven tasks (the paper's Ours* row, Table 2).
   {
-    model: "kimodo", gmt: "SONIC", afr: 4.3,
+    model: "kimodo", gmt: "SONIC", training: "multi", afr: 4.3,
     tasks: {
       football: [40.0, 4.1], doubledesk: [38.3, 2.4], ppbox: [90.0, 4.1],
       opendoor: [95.0, 4.1], sitsofa: [96.7, 4.7], boxing: [68.3, 10.3], visnavi: [76.7, 8.5],
@@ -257,6 +271,12 @@ export function gmtCell(entry) {
   return `<td><span class="${cls("lb-gmt", gmtClasses(entry.gmt).chip)}">${esc(entry.gmt)}</span></td>`;
 }
 
+export function trainingCell(entry) {
+  const mode = TRAINING_MODES[entry.training];
+  return `<td><span class="${cls("lb-training", `lb-training--${entry.training}`)}" ` +
+    `title="${esc(mode.detail)}">${esc(mode.label)}</span></td>`;
+}
+
 export function numberCell(value, decimals, std, extraClass) {
   // A number the source does not report renders as a dash rather than a guess.
   if (typeof value !== "number") {
@@ -274,7 +294,9 @@ export function taskCell(entry, key) {
 }
 
 export function rowId(viewKey, entry) {
-  return `lb-row-${viewKey}-${slug(entry.model)}-${slug(entry.gmt)}`;
+  // Training is part of the key: one model and GMT may hold both a single- and a multi-task
+  // result once a paper reports both.
+  return `lb-row-${viewKey}-${slug(entry.model)}-${slug(entry.gmt)}-${entry.training}`;
 }
 
 // ── Derived rows ─────────────────────────────────────────────────────────────
@@ -302,10 +324,11 @@ export const rows = LB_ENTRIES.map((entry) => {
   };
 });
 
-/** The rows a filter shows, in data order. `"all"` keeps every entry. */
-export function rowsFor(filterValue) {
-  if (filterValue === "all") return rows;
-  return rows.filter((row) => slug(row.entry.gmt) === filterValue);
+/** The rows the active filter choices show, in data order. Each filter's `"all"` keeps
+ * every entry; every other choice is matched by its filter group's `matches`. */
+export function rowsFor(selection) {
+  return rows.filter((row) =>
+    FILTER_GROUPS.every((group) => group.matches(row.entry, selection[group.key])));
 }
 
 // ── Views and filters ────────────────────────────────────────────────────────
@@ -315,6 +338,7 @@ export function rowsFor(filterValue) {
 const RANK_COLUMN = { label: "Rank" };
 const MODEL_COLUMN = { label: "Model", cls: "lb-model-col" };
 const GMT_COLUMN = { label: "GMT" };
+const TRAINING_COLUMN = { label: "Training" };
 
 /** A view for one task suite: a column per task, then the suite average. */
 function suiteView({ key, label, suite, metric, averageLabel, caption }) {
@@ -323,12 +347,13 @@ function suiteView({ key, label, suite, metric, averageLabel, caption }) {
     label,
     caption,
     chartAria: `${label} success rate comparison by policy and tracker`,
-    columns: [RANK_COLUMN, MODEL_COLUMN, GMT_COLUMN]
+    columns: [RANK_COLUMN, MODEL_COLUMN, GMT_COLUMN, TRAINING_COLUMN]
       .concat(suite.map((taskKey) => ({ label: TASK_NAMES[taskKey], cls: "lb-num" })))
       .concat([{ label: averageLabel, cls: "lb-num" }]),
     metric: (row) => row[metric],
     tiebreak: (row) => row[`${metric}Precise`],
     cells: (row) =>
+      trainingCell(row.entry) +
       suite.map((taskKey) => taskCell(row.entry, taskKey)).join("") +
       numberCell(row[metric], 2, undefined, "lb-emph"),
   };
@@ -343,6 +368,7 @@ export const VIEWS = [
       RANK_COLUMN,
       MODEL_COLUMN,
       GMT_COLUMN,
+      TRAINING_COLUMN,
       { label: "HOI AVG", cls: "lb-num" },
       { label: "HSI AVG", cls: "lb-num" },
       { label: "All", cls: "lb-num" },
@@ -351,6 +377,7 @@ export const VIEWS = [
     metric: (row) => row.overall,
     tiebreak: (row) => row.overallPrecise,
     cells: (row) =>
+      trainingCell(row.entry) +
       numberCell(row.hoi, 2) +
       numberCell(row.hsi, 2) +
       numberCell(row.overall, 2, undefined, "lb-emph") +
@@ -374,10 +401,29 @@ export const VIEWS = [
   }),
 ];
 
-// The GMT filter's options, in the same shape as VIEWS. `value` is the tracker slug the rows
-// are matched on; the label is only what the reader sees. The first is the default.
-export const FILTERS = [
-  { value: "all", label: "All" },
-  { value: "twist2", label: "TWIST2" },
-  { value: "sonic", label: "SONIC" },
+// The filter groups behind the controls. Each has the options rendered in its radiogroup, the
+// `matches` rule rowsFor applies, and the phrase the live region uses when the option is All.
+// The first option ("all") of every group is the default.
+export const FILTER_GROUPS = [
+  {
+    key: "gmt",
+    controlId: "lb-filters",
+    allSummary: "both trackers",
+    options: [
+      { value: "all", label: "All" },
+      { value: "twist2", label: "TWIST2" },
+      { value: "sonic", label: "SONIC" },
+    ],
+    matches: (entry, value) => value === "all" || slug(entry.gmt) === value,
+  },
+  {
+    key: "training",
+    controlId: "lb-training",
+    allSummary: "all training modes",
+    options: [
+      { value: "all", label: "All" },
+      ...Object.entries(TRAINING_MODES).map(([value, mode]) => ({ value, label: mode.label })),
+    ],
+    matches: (entry, value) => value === "all" || entry.training === value,
+  },
 ];

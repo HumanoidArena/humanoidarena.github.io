@@ -122,7 +122,7 @@ test("the leaderboard controls re-render without console errors", async ({ page 
 
   await openPage(page);
 
-  // Both controls are the same segmented control: a thumb and one selected item each.
+  // All three controls are the same segmented control: a thumb and one selected item each.
   const controls = await page.evaluate(() =>
     Array.from(document.querySelectorAll(".lb-controls .lb-seg")).map((control) => ({
       items: control.querySelectorAll(".lb-seg-item").length,
@@ -133,6 +133,7 @@ test("the leaderboard controls re-render without console errors", async ({ page 
   expect(controls).toEqual([
     { items: 3, thumbs: 1, selected: 1 },
     { items: 3, thumbs: 1, selected: 1 },
+    { items: 4, thumbs: 1, selected: 1 },
   ]);
 
   // Every view draws the same entries, and each view's chart agrees with its own table.
@@ -146,6 +147,18 @@ test("the leaderboard controls re-render without console errors", async ({ page 
   expect(entries).toBeGreaterThan(1);
   expect(perView.every((view) => view.rows === entries && view.bars === entries)).toBe(true);
 
+  // Every row has one training tag; the unfiltered board spans all three modes.
+  const training = await page.evaluate(() =>
+    Array.from(document.querySelectorAll("#lb-body-overall tr")).map((row) => ({
+      tags: row.querySelectorAll(".lb-training").length,
+      label: row.querySelector(".lb-training")?.textContent.trim(),
+    }))
+  );
+  expect(training.every((row) => row.tags === 1)).toBe(true);
+  const trainingLabels = training.map((row) => row.label);
+  expect(new Set(trainingLabels)).toEqual(new Set(["Single-task", "Multi-task", "Agent"]));
+  await expect(page.locator("#lb-empty")).toBeHidden();
+
   // The GMT filter narrows every view at once, and only to the tracker it names.
   await page.locator('[data-gmt="sonic"]').click();
   const filtered = await page.evaluate(() => ({
@@ -153,11 +166,47 @@ test("the leaderboard controls re-render without console errors", async ({ page 
     trackers: [
       ...new Set(Array.from(document.querySelectorAll(".lb-table .lb-gmt")).map((chip) => chip.textContent.trim())),
     ],
+    trainingLabels: Array.from(document.querySelectorAll("#lb-body-overall .lb-training")).map((tag) =>
+      tag.textContent.trim()
+    ),
   }));
   expect(filtered.trackers).toEqual(["SONIC"]);
   expect(new Set(filtered.counts).size).toBe(1);
   expect(filtered.counts[0]).toBeLessThan(entries);
   await expect(page.locator('[data-gmt="sonic"]')).toHaveAttribute("aria-checked", "true");
+
+  // Each training option narrows every view to its own tag and re-counts the set.
+  for (const [value, label] of [
+    ["single", "Single-task"],
+    ["multi", "Multi-task"],
+    ["agent", "Agent"],
+  ]) {
+    await page.locator(`[data-training="${value}"]`).click();
+    const scoped = await page.evaluate(() => ({
+      counts: [...document.querySelectorAll(".lb-table tbody")].map((body) => body.children.length),
+      labels: [
+        ...new Set(
+          [...document.querySelectorAll(".lb-table .lb-training")].map((tag) => tag.textContent.trim())
+        ),
+      ],
+    }));
+    expect(scoped.labels).toEqual([label]);
+    const expected = filtered.trainingLabels.filter((candidate) => candidate === label).length;
+    expect(scoped.counts).toEqual([expected, expected, expected]);
+    await expect(page.locator(`[data-training="${value}"]`)).toHaveAttribute("aria-checked", "true");
+  }
+  await expect(page.locator("#lb-live")).toHaveText("All view — 1 entry, SONIC, Agent.");
+
+  // A combination with no entries says so instead of leaving three empty views.
+  await page.locator('[data-gmt="twist2"]').click();
+  await expect(page.locator("#lb-empty")).toBeVisible();
+  await expect(page.locator("#lb-panels")).toBeHidden();
+  await expect(page.locator("#lb-live")).toHaveText("All view — 0 entries, TWIST2, Agent.");
+
+  // Restore one filter: the TWIST2 single-task entries are visible again.
+  await page.locator('[data-training="all"]').click();
+  await expect(page.locator("#lb-empty")).toBeHidden();
+  await expect(page.locator("#lb-body-overall tr")).toHaveCount(4);
 
   // One view at a time.
   await page.locator("#lb-tabs .lb-seg-item").nth(1).click();

@@ -1,39 +1,50 @@
 /**
- * Leaderboard wiring: the two choices a reader makes (which view, which tracker), the
- * announcements they produce, and the entry point that ties the data to the panels.
+ * Leaderboard wiring: the choices a reader makes (which view, tracker and training mode),
+ * the announcements they produce, and the entry point that ties the data to the panels.
  */
 
 import { mountControl, trackThumbPositions } from "./control.js";
-import { FILTERS, LB_UPDATED, VIEWS, rowsFor } from "./data.js";
+import { FILTER_GROUPS, LB_UPDATED, VIEWS, rowsFor } from "./data.js";
 import { mountPanels, redrawMotion, renderPanels, revealChartsOnScroll, selectRow } from "./panels.js";
 
 // The view on screen, so a filter change knows what to animate.
 let activeViewKey = VIEWS[0].key;
 
-// The GMT filter is global: it applies to every view, so switching views never changes which
-// entries are on screen. Ranks are recomputed inside the filtered set.
-let activeFilter = FILTERS[0].value;
+// The filters are global: they apply to every view, so switching views never changes which
+// entries are on screen. One value per group, every group starting on its first (All) option.
+const activeFilters = Object.fromEntries(
+  FILTER_GROUPS.map((group) => [group.key, group.options[0].value])
+);
 
 const tabAttributes = (view, selected) =>
   `id="lb-tab-${view.key}" role="tab" aria-selected="${selected}" aria-controls="lb-panel-${view.key}"`;
 
-const filterAttributes = (filter, selected) =>
-  `role="radio" aria-checked="${selected}" data-gmt="${filter.value}"`;
+const filterAttributes = (group) => (option, selected) =>
+  `role="radio" aria-checked="${selected}" data-${group.key}="${option.value}"`;
 
 function activeViewName() {
   const view = VIEWS.find((candidate) => candidate.key === activeViewKey);
   return view ? `${view.label} view` : "View";
 }
 
+// "SONIC, Multi-task", or a group's own phrase when its option is All ("both trackers").
+function filterSummary() {
+  return FILTER_GROUPS.map((group) => {
+    const value = activeFilters[group.key];
+    if (value === "all") return group.allSummary;
+    return group.options.find((option) => option.value === value).label;
+  }).join(", ");
+}
+
 // The tables are drawn client-side, so a redraw is otherwise invisible to a screen reader.
 function announce(prefix) {
   const live = document.getElementById("lb-live");
   if (!live) return;
-  const tracker = activeFilter === "all" ? "both trackers" : activeFilter.toUpperCase();
-  live.textContent = `${prefix} — ${rowsFor(activeFilter).length} entries, ${tracker}.`;
+  const count = rowsFor(activeFilters).length;
+  live.textContent = `${prefix} — ${count} ${count === 1 ? "entry" : "entries"}, ${filterSummary()}.`;
 }
 
-function startControls(tabControl, filterControl) {
+function startControls(tabControl, filterControls) {
   const panels = VIEWS.map((view) => document.getElementById(`lb-panel-${view.key}`));
 
   mountControl(tabControl, VIEWS, tabAttributes, (index) => {
@@ -45,24 +56,26 @@ function startControls(tabControl, filterControl) {
     announce(activeViewName());
   });
 
-  mountControl(filterControl, FILTERS, filterAttributes, (index) => {
-    activeFilter = FILTERS[index].value;
-    renderPanels(rowsFor(activeFilter));
-    redrawMotion(activeViewKey);
-    announce(activeViewName());
+  FILTER_GROUPS.forEach((group, groupIndex) => {
+    mountControl(filterControls[groupIndex], group.options, filterAttributes(group), (optionIndex) => {
+      activeFilters[group.key] = group.options[optionIndex].value;
+      renderPanels(rowsFor(activeFilters));
+      redrawMotion(activeViewKey);
+      announce(activeViewName());
+    });
   });
 
-  trackThumbPositions([tabControl, filterControl]);
+  trackThumbPositions([tabControl, ...filterControls]);
 }
 
 export function startLeaderboard() {
   const panelHost = document.getElementById("lb-panels");
   const tabControl = document.getElementById("lb-tabs");
-  const filterControl = document.getElementById("lb-filters");
-  if (!panelHost || !tabControl || !filterControl) return;
+  const filterControls = FILTER_GROUPS.map((group) => document.getElementById(group.controlId));
+  if (!panelHost || !tabControl || filterControls.some((control) => !control)) return;
 
   mountPanels(panelHost);
-  startControls(tabControl, filterControl);
+  startControls(tabControl, filterControls);
 
   const updated = document.getElementById("lb-updated");
   if (updated) updated.textContent = LB_UPDATED;
@@ -75,6 +88,6 @@ export function startLeaderboard() {
     });
   });
 
-  renderPanels(rowsFor(activeFilter));
+  renderPanels(rowsFor(activeFilters));
   revealChartsOnScroll();
 }

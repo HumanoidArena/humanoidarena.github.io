@@ -7,6 +7,7 @@
 import { cls, esc, prefersReducedMotion } from "../dom.js";
 import {
   LB_MODELS,
+  TRAINING_MODES,
   VIEWS,
   gmtClasses,
   gmtCell,
@@ -56,12 +57,14 @@ export function mountPanels(container) {
 // without separators.
 function chartRow(view, row, index) {
   const meta = LB_MODELS[row.entry.model];
+  const mode = TRAINING_MODES[row.entry.training];
   const score = view.metric(row);
   return `<button class="${cls("lb-chart-row", gmtClasses(row.entry.gmt).bar)}" type="button" ` +
     `data-target="${rowId(view.key, row.entry)}" style="--lb-w:${score.toFixed(2)}%;--lb-i:${index}" ` +
-    `aria-label="${esc(meta.name)} ${esc(row.entry.gmt)}, ${score.toFixed(2)} percent. Jump to the table row.">` +
+    `aria-label="${esc(meta.name)} ${esc(row.entry.gmt)} ${esc(mode.label)}, ${score.toFixed(2)} percent. Jump to the table row.">` +
     `<span class="lb-chart-label">${logoImg(meta, "lb-logo--chart")}${esc(meta.name)} ` +
-    `<span class="lb-chart-gmt">${esc(row.entry.gmt)} </span></span>` +
+    `<span class="lb-chart-gmt">${esc(row.entry.gmt)} </span>` +
+    `<span class="lb-training lb-training--chart lb-training--${esc(row.entry.training)}">${esc(mode.label)} </span></span>` +
     `<span class="lb-chart-track"><span class="lb-chart-fill"></span></span>` +
     `<span class="lb-chart-value">${score.toFixed(2)}</span>` +
     `</button>`;
@@ -117,6 +120,11 @@ function renderPanel(view, visibleRows) {
 
 /** Redraw every view from the rows the current filter leaves visible. */
 export function renderPanels(visibleRows) {
+  // A combination with no entries gets one message instead of three empty charts.
+  const empty = document.getElementById("lb-empty");
+  const panels = document.getElementById("lb-panels");
+  if (empty) empty.hidden = visibleRows.length > 0;
+  if (panels) panels.hidden = visibleRows.length === 0;
   VIEWS.forEach((view) => renderPanel(view, visibleRows));
 }
 

@@ -16,15 +16,15 @@
   },
   "layout": {
     "1280": {
-      "bodyHeight": 11387,
+      "bodyHeight": 12017,
       "scrollWidth": 1265
     },
     "1080": {
-      "bodyHeight": 15278,
+      "bodyHeight": 15919,
       "scrollWidth": 1065
     },
     "760": {
-      "bodyHeight": 25395,
+      "bodyHeight": 26203,
       "scrollWidth": 975
     }
   },
@@ -97,6 +97,12 @@
       "All",
       "TWIST2",
       "SONIC"
+    ],
+    [
+      "All",
+      "Single-task",
+      "Multi-task",
+      "Agent"
     ]
   ],
   "models": [

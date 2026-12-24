@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 /**
- * The page makes real ARIA promises — a tablist, a radiogroup with a roving tab
+ * The page makes real ARIA promises — a tablist, radiogroups with a roving tab
  * index, a live region, focus moved to the row a chart bar jumps to. This checks
  * them mechanically instead of by hand.
  *

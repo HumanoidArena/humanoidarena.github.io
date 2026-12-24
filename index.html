@@ -260,12 +260,19 @@
               <span class="lb-seg-label" aria-hidden="true">View</span>
               <div class="lb-seg lb-seg--primary" id="lb-tabs" role="tablist" aria-label="Leaderboard views"></div>
             </div>
-            <div class="lb-seg-group">
-              <span class="lb-seg-label" aria-hidden="true">GMT</span>
-              <div class="lb-seg" id="lb-filters" role="radiogroup" aria-label="Filter by general motion tracker"></div>
+            <div class="lb-filter-row">
+              <div class="lb-seg-group">
+                <span class="lb-seg-label" aria-hidden="true">GMT</span>
+                <div class="lb-seg" id="lb-filters" role="radiogroup" aria-label="Filter by general motion tracker"></div>
+              </div>
+              <div class="lb-seg-group">
+                <span class="lb-seg-label" aria-hidden="true">Training</span>
+                <div class="lb-seg" id="lb-training" role="radiogroup" aria-label="Filter by training mode"></div>
+              </div>
             </div>
           </div>
           <p class="lb-live" id="lb-live" aria-live="polite"></p>
+          <p class="lb-empty" id="lb-empty" hidden>No entries match these filters. Try All in either filter.</p>
           <div id="lb-panels"></div>
           <p class="lb-note">
             <span class="lb-note-item"><span class="lb-note-term">All</span> = mean SR across all seven tasks,
@@ -273,6 +280,9 @@
             <span class="lb-note-item"><span class="lb-note-term">AVG</span> = suite average</span>
             <span class="lb-note-item"><span class="lb-note-term">AFR</span> = average fall rate (&darr; is better)</span>
             <span class="lb-note-item"><span class="lb-note-term">&plusmn;</span> = standard deviation across seeds</span>
+            <span class="lb-note-item"><span class="lb-note-term">Single-task</span> = a separate policy per task; the row averages seven</span>
+            <span class="lb-note-item"><span class="lb-note-term">Multi-task</span> = one policy trained jointly on all seven tasks</span>
+            <span class="lb-note-item"><span class="lb-note-term">Agent</span> = a coding agent explores each task and compiles a program; no policy is trained</span>
           </p>
           <noscript><p class="lb-note">Enable JavaScript to view the leaderboard tables and charts.</p></noscript>
         </section>

@@ -94,7 +94,7 @@ tracking; micro-labels (table headers, eyebrows, control labels) uppercase, `0.6
 | --- | --- |
 | Press on any control | `scale(0.97)` on pointer-down, 100 ms, no delay |
 | Hover | Background/border tint, 0.14–0.22 s |
-| Segmented controls (view switcher, GMT filter) | Thumb slides between segments, 0.32 s |
+| Segmented controls (view switcher, GMT and training filters) | Thumb slides between segments, 0.32 s |
 | Anchor link in the contents | Native smooth scroll, which the platform disables under reduced motion |
 | Chart bars | Grow from zero in sequence, 0.72 s with a 45 ms stagger per bar |
 | View switch or filter change | The view rises 5 px and fades in, 0.34 s, while its bars regrow |
@@ -125,7 +125,7 @@ colouring, selected leaderboard row.
 
 - Two breakpoints: `1080px` (the floating table of contents is hidden, protocol grid drops to
   two columns) and `760px` (single-column layouts, smaller type and paddings, leaderboard chart
-  logos and GMT labels dropped, control rows wrap).
+  logos and GMT labels dropped while the training tag stays, control rows wrap).
 - The page shell is `min(960px, 100% - 32px)`; wide tables scroll horizontally inside their own
   card rather than stretching the page. Below ~760px the page itself can scroll horizontally,
   because the Resources grid column and the Results footnote do not shrink below their content
@@ -138,7 +138,7 @@ colouring, selected leaderboard row.
 - Visible focus styles on all links and controls (`2px` warm outline, offset).
 - Landmark sections, a labelled table-of-contents `nav`, `alt` text on figures, descriptive
   link labels.
-- Leaderboard semantics: ARIA tablist for views, radiogroup for the GMT filter, roving tab
+- Leaderboard semantics: ARIA tablist for views, radiogroups for the GMT and training filters, roving tab
   index, a polite live region announcing each redraw, and focus moved to a row when a bar
   jumps to it.
 - Motion and transparency respect `prefers-reduced-motion` and `prefers-reduced-transparency`.
@@ -149,8 +149,8 @@ colouring, selected leaderboard row.
 - **Error** — a video that fails to load resolves the same placeholder, leaving the layout
   intact.
 - **Success** — external links state their destination and open in a new tab.
-- **Empty** — every GMT filter option matches entries in the shipped data, so the leaderboard
-  tables never render an empty state.
+- **Empty** — a filter combination with no entries hides the chart and table and shows one
+  message instead of three empty views; every option on its own has entries.
 - **Not reported** — a number the source paper does not report (WB-WAM's fall rate) renders as
   a dash. The page never fills a gap with a guess.
 - **No JavaScript** — the page keeps its headings and prose; the collections, media, downloads

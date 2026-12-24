@@ -56,9 +56,9 @@ label is declared once.
 | Field | Meaning |
 | --- | --- |
 | `name` | Display name (`ACT`, `DP`, `FM`, `π0.5`) |
-| `cite` | Full title, shown as the hover tooltip on the name |
-| `logo`, `logoTitle` | Optional. Institution mark in `assets/images/orgs/`, following the first author, and the name in its tooltip. An entry without one renders without a tile |
-| `paper` | Link for the model name |
+| `cite` | Optional. Full title, shown as the hover tooltip on the name when `paper` is set |
+| `logo`, `logoTitle` | Optional. Organisation mark in `assets/images/orgs/`, following the first author or the model's own organisation, and the name in its tooltip. An entry without one renders without a tile |
+| `paper` | Optional. Link for the model name; without one the name renders as plain text |
 | `repo` | Optional repository link, rendered as a small `code` pill |
 
 `LB_ENTRIES` — one object per evaluated policy–tracker pair:
@@ -81,6 +81,7 @@ name of each key, so a column and its cells come from one place.
 `training` belongs to the entry: a paper can report both single-task and multi-task results,
 and Kimodo-Policy does (the leaderboard carries its joint seven-task row). The value gives the
 benchmark-stage training scope: how the evaluated policy covers the seven tasks.
+Two entries with the same model and GMT but different scopes are separate rows; γ0 has both.
 
 | Value | Tag | Meaning | Where it applies |
 | --- | --- | --- | --- |

@@ -18,7 +18,8 @@ assets/
 │       ├── tsinghua.svg
 │       ├── harvard.svg
 │       ├── westlake.png
-│       └── hkust-gz.svg
+│       ├── hkust-gz.svg
+│       └── gamma0.svg
 └── media/
     ├── task_gallery/
     │   ├── sonic/                                   # Tasks — SONIC rollout per task (7)
@@ -58,7 +59,7 @@ assets/
         └── ppbox_sonic_timeout.mp4
 ```
 
-Total: 30 MP4 clips, 1 figure SVG, 8 institution marks.
+Total: 30 MP4 clips, 1 figure SVG, 9 institution marks.
 
 ## Video conventions
 
@@ -85,7 +86,8 @@ Total: 30 MP4 clips, 1 figure SVG, 8 institution marks.
 ## Institution marks
 
 Used by leaderboard rows, in `LB_MODELS` in `js/leaderboard/data.js`. Each mark is the first author's
-institution of the cited baseline paper, and its name appears in the mark's hover tooltip.
+institution of the cited baseline paper, or the model's own organisation while its paper is
+unreleased, and its name appears in the mark's hover tooltip.
 
 | File | Institution | Source | Notes |
 | --- | --- | --- | --- |
@@ -94,6 +96,7 @@ institution of the cited baseline paper, and its name appears in the mark's hove
 | `boston-dynamics.svg` | Boston Dynamics (FM) | [bostondynamics.com](https://bostondynamics.com/wp-content/uploads/2023/03/Logo-v2.svg) | Trademark; the square mark from the official wordmark file |
 | `physical-intelligence.png` | Physical Intelligence (π0.5) | [physicalintelligence.company](https://www.physicalintelligence.company/) | Trademark |
 | `tsinghua.svg` | Tsinghua University (WB-WAM) | Provided by the WB-WAM authors | Trademark; the circular seal, square viewBox |
+| `gamma0.svg` | Gamma Robotics (γ0) | Provided by the γ0 authors; official brand mark from [gammarobotics.com.cn](https://gammarobotics.com.cn/) | Trademark; 60 × 90 viewBox, kept as supplied |
 
 Every mark renders inside one square tile (28 px in the table, 22 px in the chart), so the
 column stays uniform despite different aspect ratios. Files are cropped to their mark's content
@@ -102,4 +105,4 @@ holding a 4.3:1 wordmark.
 
 The leaderboard itself has no other media: its numbers live in `LB_MODELS` and `LB_ENTRIES` in
 `js/leaderboard/data.js`, documented in [leaderboard.md](leaderboard.md). The marks are provisional — they follow
-each cited paper's first author and are awaiting confirmation.
+each cited paper's first author or the model's own organisation, and are awaiting confirmation.

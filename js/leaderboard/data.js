@@ -96,6 +96,12 @@ export const LB_MODELS = {
     paper: "https://arxiv.org/abs/2611.11554",
     repo: "https://github.com/kimodo-policy/kimodo-policy",
   },
+  // No public paper or repository yet, so the name stays plain text.
+  gamma0: {
+    name: "γ0",
+    logo: "./assets/images/orgs/gamma0.svg",
+    logoTitle: "Gamma Robotics",
+  },
 };
 
 const LB_ENTRIES = [
@@ -208,6 +214,23 @@ const LB_ENTRIES = [
     tasks: {
       football: [40.0, 4.1], doubledesk: [38.3, 2.4], ppbox: [90.0, 4.1],
       opendoor: [95.0, 4.1], sitsofa: [96.7, 4.7], boxing: [68.3, 10.3], visnavi: [76.7, 8.5],
+    },
+  },
+  // γ0 (Gamma Robotics) reports both a single-task and a multi-task row under SONIC. The
+  // printed suite averages are stored explicitly: recomputing them from the rounded task
+  // cells would drift in the last digit for the multi-task row.
+  {
+    model: "gamma0", gmt: "SONIC", training: "single", hoiAvg: 81.67, hsiAvg: 87.5,
+    tasks: {
+      football: [81.7, 8.5], doubledesk: [68.3, 6.2], ppbox: [95.0, 0.0],
+      opendoor: [96.7, 2.4], sitsofa: [88.3, 6.2], boxing: [83.3, 2.4], visnavi: [81.7, 8.5],
+    },
+  },
+  {
+    model: "gamma0", gmt: "SONIC", training: "multi", hoiAvg: 66.67, hsiAvg: 80.83,
+    tasks: {
+      football: [63.3, 6.2], doubledesk: [53.3, 4.7], ppbox: [83.3, 2.4],
+      opendoor: [96.7, 2.4], sitsofa: [80.0, 7.1], boxing: [70.0, 10.8], visnavi: [76.7, 6.2],
     },
   },
 ];

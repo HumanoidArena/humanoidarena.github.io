@@ -16,15 +16,15 @@
   },
   "layout": {
     "1280": {
-      "bodyHeight": 12017,
+      "bodyHeight": 12187,
       "scrollWidth": 1265
     },
     "1080": {
-      "bodyHeight": 15919,
+      "bodyHeight": 16089,
       "scrollWidth": 1065
     },
     "760": {
-      "bodyHeight": 26203,
+      "bodyHeight": 26365,
       "scrollWidth": 975
     }
   },
@@ -115,6 +115,7 @@
     "Kimodo-Policy",
     "RAX",
     "WB-WAM",
+    "γ0",
     "π0.5"
   ]
 }

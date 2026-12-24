@@ -1,168 +1,168 @@
 # Leaderboard
 
-The leaderboard ranks policy–tracker pairs on the benchmark's in-GMT evaluation: success rate over
-60 episodes (3 seeds × 20 trials), trained and evaluated with the same tracker. Entries come from
-the benchmark's own paper and from papers that evaluate on it; each one names its source through
-its model's `paper` link. Each entry also carries its training scope — one policy per task,
-one policy trained on all seven tasks, or a per-task coding agent — so the ranking can be
-read within one protocol. Adding an entry is a data edit — no markup, no build.
+The leaderboard compares policy–tracker pairs on HumanoidArena's in-GMT evaluation: success rate
+(SR) over 60 episodes (3 seeds × 20 trials), with the same general motion tracker for training
+and deployment. It covers the seven benchmark tasks, grouped as HOI (Football, DoubleDesk,
+P&PBox) and HSI (OpenDoor, SitSofa, Boxing, VisNavi).
 
-Four modules, by what each is for:
+An entry is one evaluated model at one tracker and one training scope. The page has three views —
+All, HOI and HSI — each with a chart and a ranked table, plus two global filters: GMT and
+training. `LB_UPDATED` is the date above the controls and the only copy of it.
 
-| File | Holds |
+## Files
+
+| File | Responsibility |
 | --- | --- |
-| `js/leaderboard/data.js` | The numbers, what a view is, the filter groups, the training labels, and how a value becomes a cell. Nothing here touches the document |
-| `js/leaderboard/panels.js` | Painting: the panel skeleton, the chart bars, the table rows, the selection highlight, the motion |
-| `js/leaderboard/control.js` | The segmented control that the view switcher and both filters are built from |
-| `js/leaderboard/index.js` | The choices a reader makes, the announcements they produce, and the entry point |
+| `js/leaderboard/data.js` | Entries, models, views, filter groups, training labels and cell builders. Pure data and formatting |
+| `js/leaderboard/panels.js` | DOM output: the panel skeleton, chart bars, table rows, selection highlight and redraw motion |
+| `js/leaderboard/control.js` | The segmented control shared by the view switcher and both filters |
+| `js/leaderboard/index.js` | Filter state, announcements and the leaderboard entry point |
 
-`index.html` provides the heading, three empty containers (`#lb-tabs`, `#lb-filters`,
-`#lb-training`), the empty-result message (`#lb-empty`) and the table legend. Everything else is
-rendered.
+`index.html` provides the heading, empty containers for the three controls (`#lb-tabs`,
+`#lb-filters`, `#lb-training`), the empty-result message (`#lb-empty`) and the legend.
+Everything else is rendered by the modules above.
 
-## The DOM contract
+## DOM contract
 
 ```
-#lb-panels                       one .lb-panel per view
-  .lb-panel#lb-panel-overall     .lb-caption on the suite views only
+#lb-panels                     one .lb-panel per view
+  .lb-panel#lb-panel-<view>
+    .lb-caption                suite views only
     .lb-chart-card
-      .lb-chart-head             scale row: Model · 0 · 50 · 100 · SR (%)
-      .lb-chart#lb-chart-overall
+      .lb-chart-head           scale row: Model · 0 · 50 · 100 · SR (%)
+      .lb-chart#lb-chart-<view>
     .lb-scroll > table.lb-table
-      thead                      one <th> per entry in the view's `columns`
-      tbody#lb-body-overall      rows rendered here
+      thead                    one <th> per entry in `columns`
+      tbody#lb-body-<view>     rows in ranked order
 ```
 
 | Element | Id / selector |
 | --- | --- |
-| Controls | `lb-tabs` (views), `lb-filters` (GMT), `lb-training` (training) |
-| View tabs | `lb-tab-overall`, `lb-tab-hoi`, `lb-tab-hsi` |
+| Views | `lb-tabs`; tabs `lb-tab-overall`, `lb-tab-hoi`, `lb-tab-hsi` |
+| Filter groups | `lb-filters` (GMT), `lb-training` (training) |
 | Filter options | `[data-gmt="all" \| "twist2" \| "sonic"]`, `[data-training="all" \| "single" \| "multi" \| "agent"]` |
-| Panels / charts / table bodies | `lb-panel-<view>`, `lb-chart-<view>`, `lb-body-<view>` |
+| Panels, charts, bodies | `lb-panel-<view>`, `lb-chart-<view>`, `lb-body-<view>` |
 | Rows | `lb-row-<view>-<model>-<gmt>-<training>`, e.g. `lb-row-overall-dp-sonic-single` |
-| Training tags | `.lb-training` in every table row and chart row |
-| Live region, date, empty result | `lb-live`, `lb-updated`, `lb-empty` |
+| Training tags | `.lb-training` on each table row and chart bar |
+| Status | `lb-live` (announcements), `lb-empty` (no matching entries), `lb-updated` (date) |
 
-Ids are derived as `lb-<kind>-<view key>`, so a new view needs no id bookkeeping.
+View keys are `overall`, `hoi` and `hsi`. Panel, chart and body ids follow the view key. A row id
+also carries the training scope, so one model at one GMT can hold several rows. `#lb-panels` is
+hidden while `#lb-empty` is shown.
 
-## The data
-
-`LB_UPDATED` is the date above the controls and the only copy of it. Both tables below live in
-`data.js`; `VIEWS` and `FILTER_GROUPS` there are read by the controls, the panels and the tables, so a
-label is declared once.
+## Data
 
 `LB_MODELS` — one object per policy family:
 
 | Field | Meaning |
 | --- | --- |
-| `name` | Display name (`ACT`, `DP`, `FM`, `π0.5`) |
-| `cite` | Optional. Full title, shown as the hover tooltip on the name when `paper` is set |
-| `logo`, `logoTitle` | Optional. Organisation mark in `assets/images/orgs/`, following the first author or the model's own organisation, and the name in its tooltip. An entry without one renders without a tile |
-| `paper` | Optional. Link for the model name; without one the name renders as plain text |
-| `repo` | Optional repository link, rendered as a small `code` pill |
+| `name` | Display name (e.g. `ACT`, `π0.5`) |
+| `cite` | Optional. Full title; the name's hover tooltip when `paper` is set |
+| `paper` | Optional. Link for the model name; without it the name is plain text |
+| `repo` | Optional. Repository link, rendered as a small `code` pill |
+| `logo`, `logoTitle` | Optional. Organisation mark in `assets/images/orgs/` and its hover name. An entry without `logo` has no tile |
 
-`LB_ENTRIES` — one object per evaluated policy–tracker pair:
+`LB_ENTRIES` — one object per evaluated model at one GMT and one training scope:
 
 | Field | Meaning |
 | --- | --- |
 | `model` | Key into `LB_MODELS` |
 | `gmt` | `TWIST2` or `SONIC` |
-| `training` | Required. `single`, `multi` or `agent` — the benchmark-stage training scope of this entry (see Training protocol) |
+| `training` | Required. `single`, `multi` or `agent` — the benchmark-stage training scope of the entry |
+| `tasks` | Required. One `[mean, std]` pair per task in % SR; `[mean]` when the source reports no spread |
+| `hoiAvg`, `hsiAvg` | Optional. The source's printed suite averages; when present they are what the table shows |
 | `afr` | Optional. Average fall rate in % (lower is better) |
-| `hoiAvg`, `hsiAvg` | Optional. The paper's printed suite averages; when present they are what the table shows |
-| `tasks` | All seven, `[mean, std]` in % SR; `std` may be omitted when the source reports no spread |
 
-Task keys group into two suites: `football`, `doubledesk`, `ppbox` are HOI; `opendoor`,
-`sitsofa`, `boxing`, `visnavi` are HSI. `SUITES` holds those lists and `TASK_NAMES` the display
-name of each key, so a column and its cells come from one place.
+The task keys are `football`, `doubledesk`, `ppbox` (HOI) and `opendoor`, `sitsofa`, `boxing`,
+`visnavi` (HSI). `SUITES` holds those groups and `TASK_NAMES` their display names, so a column
+and its cells come from one place.
 
-## Training protocol
+## Training scope
 
-`training` belongs to the entry: a paper can report both single-task and multi-task results,
-and Kimodo-Policy does (the leaderboard carries its joint seven-task row). The value gives the
-benchmark-stage training scope: how the evaluated policy covers the seven tasks.
-Two entries with the same model and GMT but different scopes are separate rows; γ0 has both.
+`training` describes how the evaluated policy covers the seven benchmark tasks. It is set on
+each entry, so a model can have rows at more than one scope.
 
-| Value | Tag | Meaning | Where it applies |
-| --- | --- | --- | --- |
-| `single` | Single-task | one policy per task; the row averages the seven | benchmark baselines ACT, DP, FM, π0.5 (Appendix E's task-specific policies) and WB-WAM (its official repo post-trains seven HumanoidArena checkpoints) |
-| `multi` | Multi-task | one policy trained on all seven tasks | HuGe (each variant is one multitask policy) and Kimodo-Policy (the Ours* row, Table 2) |
-| `agent` | Agent | a coding agent explores each task and compiles a program | RAX |
+| Value | Label | Definition |
+| --- | --- | --- |
+| `single` | Single-task | One policy per task; the row averages the seven |
+| `multi` | Multi-task | One policy trained on all seven tasks |
+| `agent` | Agent | A coding agent explores each task and compiles a program |
 
-The benchmark paper's Appendix E and its merge-all comparison, the HuGe and Kimodo-Policy
-benchmark sections, and the WB-WAM training guide state which scope produced each reported
-row.
+The benchmark baselines (ACT, DP, FM, π0.5) and WB-WAM use `single`; the three HuGe variants
+and Kimodo-Policy use `multi`; RAX uses `agent`. γ0 reports both a `single` and a `multi` row.
+The value comes from the paper's benchmark section or official training guide, and describes
+the benchmark-stage task scope; pre-training data is a separate axis.
 
 ## Display rules
 
 | Value | Rule |
 | --- | --- |
+| Sorting | Each view sorts by its `metric` descending; `tiebreak` settles ties on the unrounded value |
 | HOI AVG / HSI AVG | Mean of that suite's task means, unless `hoiAvg` / `hsiAvg` is given |
-| All | `(3 × HOI AVG + 4 × HSI AVG) / 7` — the mean success rate across all seven tasks. The view and its column are labelled `All`; the metric is `overall` in the code |
-| Ranks | Recomputed per view *and* per filter combination, so a SONIC + Multi-task table ranks 1–4 among those entries. Ties break on the recomputed (unrounded) average, keeping order deterministic |
-| Medals | Ranks 1–3 show 🥇🥈🥉 |
+| All | `(3 × HOI AVG + 4 × HSI AVG) / 7` — the mean success rate across all seven tasks. The view and its column are labelled `All`; the metric is `overall` in code |
+| Ranks and medals | Computed for the visible set of the active view and filters. Ranks 1–3 show 🥇🥈🥉 |
 | Precision | Task cells one decimal with `±` standard deviation; suite averages, All and AFR two decimals |
 | Bar length | The view's own metric on a fixed 0–100 SR scale, with a 50 % tick, coloured by GMT |
-| Training tag | The `training` value in title case, on a tinted chip in every table row and chart label, and on the training filter's labels: teal for Single-task, plum for Multi-task, ochre for Agent. The `Agent` chip is dashed: its artifact is a compiled program |
-| Not reported | A number the source paper does not report renders as a dash. The page never fills a gap with a guess |
+| Training tag | The value's label on a tinted chip in every table row and chart label, and on the training filter labels: teal for Single-task, plum for Multi-task, ochre for Agent. The Agent chip is dashed |
+| Not reported | A number the source does not report renders as a dash |
 
-Storing `hoiAvg` / `hsiAvg` is what keeps a displayed average identical to the paper's printed one;
-the recomputed average orders entries that print the same number.
+`hoiAvg` / `hsiAvg` keep the displayed average identical to the source's printed number; the
+recomputed mean sorts entries that show the same value.
 
-## Tracker colours
+## Colour
 
-`GMT_CLASSES` maps a tracker to the three class names it wears — its table row, its chart bar and
-its GMT chip — written out rather than built from the tracker name, so searching `components.css`
-for a rule also finds the code that applies it. A tracker missing from that table renders without
-its colour instead of guessing one.
+`GMT_CLASSES` maps each tracker to the three class names it wears: its table row, chart bar and
+GMT chip. SONIC uses the accent blue and TWIST2 the warm orange. A tracker without a mapping
+renders without its colour.
+
+Training tags use their own hues on the chip, the chart label and the training filter labels:
+teal for Single-task, plum for Multi-task, ochre for Agent. The Agent chip has a dashed outline.
+The text names the scope; the hue is a scanning aid.
 
 ## Behaviour
 
-**The controls** are the same segmented control, distinguished only by the colour of the
-thumb: the view switcher is an ARIA tablist showing one panel at a time; the GMT and training
-filters are ARIA radiogroups. Selection lives in the ARIA state alone — `aria-selected`,
-`aria-checked` — so the styles, the thumb and the keyboard handling read one source. The thumb
-slides between segments; the arrow keys and Home/End step through them.
+**Controls.** The view switcher is an ARIA tablist and shows one panel at a time; the GMT and
+training filters are ARIA radiogroups. Selection lives in `aria-selected` and `aria-checked`
+alone; the styles, the thumb and the roving tab index read that state. The thumb slides between
+segments; the arrow keys and Home/End step through the options.
 
-**The filters are global**: both apply to every view at once, so switching views never changes
-which entries are on screen. They combine (GMT and training mode) into one set. Changing either
-re-renders every view, re-ranks inside the surviving set and redraws the charts. A combination
-with no entries hides the panels and shows one `#lb-empty` message instead of three empty
-charts.
+**Filters.** Both are global and combine: a row must match the selected GMT and the selected
+training scope. A change re-renders every view, re-ranks the visible set and redraws the charts.
+Switching views keeps the filters. A combination with no entries hides `#lb-panels` and shows
+`#lb-empty`.
 
-**Charts.** Bars grow in sequence the first time a chart scrolls into view, and whenever a view
-switch or filter change redraws it. Each bar is a button: choosing one scrolls its table row into
-view, moves focus there, and leaves both tinted with the entry's GMT colour until another bar in
-that view is chosen. Its label carries the tracker and the training tag alongside the model
-name. A row selected before a filter hid it is remembered and re-highlighted when it returns.
+**Charts.** Bars grow on first intersection and on every redraw. Each bar is a button: choosing
+one scrolls and focuses its table row and leaves both highlighted in the entry's GMT colour,
+until another bar in that view is chosen. A row selected before a filter hid it is remembered
+and re-highlighted when it returns. The bar label names the model, GMT, training scope and score.
 
-**Motion.** A redraw rises the panel in while its bars grow back, on a critically damped curve
-with no bounce. Under `prefers-reduced-motion` the growth, the thumb slide and the rise are
-dropped; under `prefers-reduced-transparency` the chart card and logo tiles become solid.
+**Motion.** A redraw lifts the panel in while its bars grow back, on a critically damped curve.
+`prefers-reduced-motion` replaces this with a short fade; `prefers-reduced-transparency` makes
+the chart card and logo tiles solid.
 
-**Announcements.** Every view switch and filter change writes a sentence such as "All view —
-4 entries, SONIC, Multi-task." into the `aria-live` region, because a client-rendered redraw is
-otherwise invisible to screen readers.
+**Announcements.** View and filter changes write the visible count and active choices to
+`aria-live`, e.g. "All view — 4 entries, SONIC, Multi-task."; "both trackers" and "all training
+modes" stand in for an All choice.
 
 ## Adding or changing an entry
 
-1. **New policy family** — an object in `LB_MODELS`: `name`, `cite`, `paper`, an optional `repo`,
-   and an optional `logo` / `logoTitle` once a cleared mark exists in `assets/images/orgs/`
-   (square tile, see [assets.md](assets.md)).
-2. **New result** — an object in `LB_ENTRIES`: the model key, the GMT, the required `training`
-   scope (`single`, `multi` or `agent`), `afr` if the paper reports one, the seven `tasks` as
-   `[mean, std]`, and `hoiAvg` / `hsiAvg` if it prints suite averages. All three of those are
-   optional; WB-WAM reports none of them, so its suites and its All column come from the task
-   cells, and RAX reports no spread or fall rate. Take `training` from the paper's benchmark
-   section or its official training guide, and leave the evidence in the entry comment or PR.
-3. **Changed numbers** — edit them in place. Suite averages, the All column, ranks, medals and bar
-   lengths are recomputed on load.
-4. **Set `LB_UPDATED`** to the date of the change.
-5. **New view or column** — a `VIEWS` entry. `columns` is the header and `cells` the body, so both
-   change together; a suite view gets the pair from `suiteView()`, driven by `SUITES`.
-6. **New tracker** — three edits: the GMT group in `FILTER_GROUPS`, `GMT_CLASSES`, and its
-   `--<tracker>` rules in `css/components.css`.
+1. **New policy family** — add an object to `LB_MODELS`: `name`, plus optional `cite`, `paper`,
+   `repo`, `logo` and `logoTitle`. Without `paper` the model name is plain text.
+2. **New result** — add an object to `LB_ENTRIES` with `model`, `gmt`, `training`, the seven
+   `tasks` as `[mean, std]` pairs (or `[mean]` when no spread is reported), and any reported
+   `afr`, `hoiAvg` / `hsiAvg`. Store printed suite averages explicitly: they are the displayed
+   value, and the recomputed mean breaks ties. Set `training` from the source's benchmark
+   section or training guide.
+3. **Set `LB_UPDATED`** to the date of the change.
+4. **New view** — add to `VIEWS`: `key`, `label`, `columns`, `metric`, `tiebreak`, `cells`,
+   `chartAria` and optional `caption`. The renderer writes the Rank, Model and GMT cells before
+   calling `cells`, so `cells` starts with the training tag and then the metric cells; `columns`
+   lists every header. `suiteView()` builds the HOI/HSI pair from `SUITES`.
+5. **New tracker** — extend the GMT group in `FILTER_GROUPS` with its options and `matches`;
+   add its entry to `GMT_CLASSES` and its `--<tracker>` rules to `css/components.css`.
+6. **New training scope** — add it to `TRAINING_MODES`; the training filter options are generated
+   from that table. Add its `.lb-training--<value>` and `#lb-training [data-training="<value>"]`
+   hue variables to `css/components.css`.
 
-Reported numbers must come from the same protocol as the rest of the table (in-GMT, 60 episodes
-per entry), and `training` must state how that policy was trained on the seven tasks; otherwise
-the column is not comparable.
+Numbers must use the in-GMT protocol — same tracker for training and evaluation, 60 episodes
+per entry — to sit beside the existing rows.

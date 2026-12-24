@@ -844,30 +844,22 @@ a:focus-visible {
   white-space: nowrap;
 }
 
-.lb-training--single,
-#lb-training [data-training="single"] {
+.lb-training--single {
   --training-fg: #255a54;
   --training-bg: rgba(36, 92, 86, 0.12);
   --training-line: rgba(36, 92, 86, 0.28);
 }
 
-.lb-training--multi,
-#lb-training [data-training="multi"] {
+.lb-training--multi {
   --training-fg: #4d3a7b;
   --training-bg: rgba(91, 67, 145, 0.12);
   --training-line: rgba(91, 67, 145, 0.28);
 }
 
-.lb-training--agent,
-#lb-training [data-training="agent"] {
+.lb-training--agent {
   --training-fg: #6b4822;
   --training-bg: rgba(166, 108, 45, 0.13);
   --training-line: rgba(166, 108, 45, 0.32);
-}
-
-/* The training filter labels wear the same hue as the tags they select. */
-#lb-training .lb-seg-item:not([data-training="all"]) {
-  color: var(--training-fg);
 }
 
 .lb-training--agent {

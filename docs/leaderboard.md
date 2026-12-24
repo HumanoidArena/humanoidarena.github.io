@@ -103,7 +103,7 @@ the benchmark-stage task scope; pre-training data is a separate axis.
 | Ranks and medals | Computed for the visible set of the active view and filters. Ranks 1–3 show 🥇🥈🥉 |
 | Precision | Task cells one decimal with `±` standard deviation; suite averages, All and AFR two decimals |
 | Bar length | The view's own metric on a fixed 0–100 SR scale, with a 50 % tick, coloured by GMT |
-| Training tag | The value's label on a tinted chip in every table row and chart label, and on the training filter labels: teal for Single-task, plum for Multi-task, ochre for Agent. The Agent chip is dashed |
+| Training tag | The value's label on a tinted chip in every table row and chart label: teal for Single-task, plum for Multi-task, ochre for Agent. The Agent chip is dashed; training filter labels use the neutral segmented-control type, matching GMT |
 | Not reported | A number the source does not report renders as a dash |
 
 `hoiAvg` / `hsiAvg` keep the displayed average identical to the source's printed number; the
@@ -115,9 +115,9 @@ recomputed mean sorts entries that show the same value.
 GMT chip. SONIC uses the accent blue and TWIST2 the warm orange. A tracker without a mapping
 renders without its colour.
 
-Training tags use their own hues on the chip, the chart label and the training filter labels:
-teal for Single-task, plum for Multi-task, ochre for Agent. The Agent chip has a dashed outline.
-The text names the scope; the hue is a scanning aid.
+Training tags use their own hues on the chip and the chart label: teal for Single-task, plum for
+Multi-task, ochre for Agent. The Agent chip has a dashed outline. The text names the scope; the
+hue is a scanning aid. The training filter options stay neutral and match the GMT filter.
 
 ## Behaviour
 
@@ -161,8 +161,7 @@ modes" stand in for an All choice.
 5. **New tracker** — extend the GMT group in `FILTER_GROUPS` with its options and `matches`;
    add its entry to `GMT_CLASSES` and its `--<tracker>` rules to `css/components.css`.
 6. **New training scope** — add it to `TRAINING_MODES`; the training filter options are generated
-   from that table. Add its `.lb-training--<value>` and `#lb-training [data-training="<value>"]`
-   hue variables to `css/components.css`.
+   from that table. Add its `.lb-training--<value>` hue variables to `css/components.css`.
 
 Numbers must use the in-GMT protocol — same tracker for training and evaluation, 60 episodes
 per entry — to sit beside the existing rows.

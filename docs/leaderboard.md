@@ -103,7 +103,7 @@ row.
 | Medals | Ranks 1–3 show 🥇🥈🥉 |
 | Precision | Task cells one decimal with `±` standard deviation; suite averages, All and AFR two decimals |
 | Bar length | The view's own metric on a fixed 0–100 SR scale, with a 50 % tick, coloured by GMT |
-| Training tag | The `training` value in title case, as a quiet outline chip in every table row and chart label. `Agent` is dashed: its artifact is a compiled program |
+| Training tag | The `training` value in title case, on a tinted chip in every table row and chart label, and on the training filter's labels: teal for Single-task, plum for Multi-task, ochre for Agent. The `Agent` chip is dashed: its artifact is a compiled program |
 | Not reported | A number the source paper does not report renders as a dash. The page never fills a gap with a guess |
 
 Storing `hoiAvg` / `hsiAvg` is what keeps a displayed average identical to the paper's printed one;

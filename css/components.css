@@ -824,26 +824,54 @@ a:focus-visible {
   color: var(--warm);
 }
 
-/* What a policy was trained on: a quiet outline tag, because the filled chips above are
-   the tracker's colour. The dashed Agent tag marks a compiled program. */
+/* What a policy was trained on: one tinted chip per training scope, with the value also
+   in the label. The hue carries the scope at a glance; the dashed Agent outline marks a
+   compiled program. */
 .lb-training {
+  --training-fg: var(--ink);
+  --training-bg: rgba(255, 255, 255, 0.55);
+  --training-line: rgba(31, 41, 55, 0.2);
   display: inline-block;
   padding: 2px 9px;
-  border: 1px solid rgba(31, 41, 55, 0.2);
+  border: 1px solid var(--training-line);
   border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.55);
-  color: var(--ink);
+  background: var(--training-bg);
+  color: var(--training-fg);
   font-size: 0.63rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.01em;
   line-height: 1.5;
   white-space: nowrap;
 }
 
+.lb-training--single,
+#lb-training [data-training="single"] {
+  --training-fg: #255a54;
+  --training-bg: rgba(36, 92, 86, 0.12);
+  --training-line: rgba(36, 92, 86, 0.28);
+}
+
+.lb-training--multi,
+#lb-training [data-training="multi"] {
+  --training-fg: #4d3a7b;
+  --training-bg: rgba(91, 67, 145, 0.12);
+  --training-line: rgba(91, 67, 145, 0.28);
+}
+
+.lb-training--agent,
+#lb-training [data-training="agent"] {
+  --training-fg: #6b4822;
+  --training-bg: rgba(166, 108, 45, 0.13);
+  --training-line: rgba(166, 108, 45, 0.32);
+}
+
+/* The training filter labels wear the same hue as the tags they select. */
+#lb-training .lb-seg-item:not([data-training="all"]) {
+  color: var(--training-fg);
+}
+
 .lb-training--agent {
   border-style: dashed;
-  background: transparent;
-  color: var(--muted);
 }
 
 .lb-value {
@@ -1008,9 +1036,6 @@ a:focus-visible {
 /* The same training tag, downsized to sit inside the chart's label column. */
 .lb-training--chart {
   padding: 0 5px;
-  border-color: rgba(31, 41, 55, 0.16);
-  background: transparent;
-  color: var(--muted);
   font-size: 0.58rem;
   line-height: 1.6;
 }

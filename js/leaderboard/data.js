@@ -13,7 +13,7 @@ import { cls, esc } from "../dom.js";
 // 3 seeds x 20 trials). Task values are [mean, standard deviation]; hoiAvg /
 // hsiAvg are the paper's printed suite averages — optional, and recomputed from
 // the task values when omitted. Overall is always computed here.
-export const LB_UPDATED = "2026-12-24";
+export const LB_UPDATED = "2026-12-29";
 
 // What "training" means on the leaderboard: how the evaluated policy covers the benchmark's
 // seven tasks. Pre-training is a separate axis.
@@ -96,11 +96,13 @@ export const LB_MODELS = {
     paper: "https://arxiv.org/abs/2611.11554",
     repo: "https://github.com/kimodo-policy/kimodo-policy",
   },
-  // No public paper or repository yet, so the name stays plain text.
+  // Its project page is public; the paper and repository links are not yet available.
   gamma0: {
-    name: "γ0",
+    name: "Gamma-Zero (γ0)",
+    cite: "γ0: A Coarse-to-Fine World-Action Model for Humanoid Loco-Manipulation",
     logo: "./assets/images/orgs/gamma0.svg",
     logoTitle: "Gamma Robotics",
+    paper: "https://gamma0-robotics.github.io/",
   },
 };
 
@@ -216,7 +218,7 @@ const LB_ENTRIES = [
       opendoor: [95.0, 4.1], sitsofa: [96.7, 4.7], boxing: [68.3, 10.3], visnavi: [76.7, 8.5],
     },
   },
-  // γ0 (Gamma Robotics) reports both a single-task and a multi-task row under SONIC. The
+  // Gamma-Zero (γ0) reports both a single-task and a multi-task row under SONIC. The
   // printed suite averages are stored explicitly: recomputing them from the rounded task
   // cells would drift in the last digit for the multi-task row.
   {

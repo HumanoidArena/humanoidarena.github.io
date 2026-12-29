@@ -75,6 +75,7 @@
     "https://arxiv.org/pdf/2606.17833",
     "https://bostondynamics.com/blog/large-behavior-models-atlas-find-new-footing/",
     "https://drive.google.com/file/d/1m90ghj2jfEr1EaqxIQyhU6k9tyQt-dGQ",
+    "https://gamma0-robotics.github.io/",
     "https://github.com/Physical-Intelligence/openpi",
     "https://github.com/WB-WaM/WB-WAM-Official",
     "https://github.com/William-wAng618/HumanoidArena/tree/release/open-source-prep",
@@ -109,13 +110,13 @@
     "ACT",
     "DP",
     "FM",
+    "Gamma-Zero (γ0)",
     "HuGe-GR00T",
     "HuGe-OFT",
     "HuGe-Pi",
     "Kimodo-Policy",
     "RAX",
     "WB-WAM",
-    "γ0",
     "π0.5"
   ]
 }

@@ -58,7 +58,7 @@ hidden while `#lb-empty` is shown.
 | --- | --- |
 | `name` | Display name (e.g. `ACT`, `π0.5`) |
 | `cite` | Optional. Full title; the name's hover tooltip when `paper` is set |
-| `paper` | Optional. Link for the model name; without it the name is plain text |
+| `paper` | Optional. Link for the model name — a paper or project page; without it the name is plain text |
 | `repo` | Optional. Repository link, rendered as a small `code` pill |
 | `logo`, `logoTitle` | Optional. Organisation mark in `assets/images/orgs/` and its hover name. An entry without `logo` has no tile |
 
@@ -89,7 +89,8 @@ each entry, so a model can have rows at more than one scope.
 | `agent` | Agent | A coding agent explores each task and compiles a program |
 
 The benchmark baselines (ACT, DP, FM, π0.5) and WB-WAM use `single`; the three HuGe variants
-and Kimodo-Policy use `multi`; RAX uses `agent`. γ0 reports both a `single` and a `multi` row.
+and Kimodo-Policy use `multi`; RAX uses `agent`. Gamma-Zero (γ0) reports both a `single` and a
+`multi` row.
 The value comes from the paper's benchmark section or official training guide, and describes
 the benchmark-stage task scope; pre-training data is a separate axis.
 

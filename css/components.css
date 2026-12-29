@@ -909,7 +909,7 @@ a:focus-visible {
 /* A lighter surface than the table card below it: material weight encodes
    hierarchy, and the table stays the primary reading surface. */
 .lb-chart-card {
-  --lb-chart-cols: minmax(112px, 240px) 1fr auto;
+  --lb-chart-cols: minmax(112px, 270px) 1fr auto;
   --lb-chart-pad-x: 10px;
   /* 16px card inset + 10px row inset = the table's 26px outer cell padding, so the
      chart and the table below it share one left edge */
